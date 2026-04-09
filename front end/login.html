@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Login / Signup</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<!-- Auth CSS -->
+<link rel="stylesheet" href="css/auth.css">
+
+</head>
+
+<body class="auth-page">
+
+<!-- 🔥 HEADER (ADDED ONLY) -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <a class="navbar-brand logo" href="#">
+      👑 <span class="tagline">Royal Tradition Wear</span>
+    </a>
+
+    <!-- MOBILE BUTTON -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-center">
+
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Rajputi Poshak</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+
+        <li class="nav-item">
+          <a class="nav-link"
+             href="login.html"
+             style="background:#6b0000; color:#fff !important; padding:6px 12px; border-radius:24px; font-size:13px;">
+             Login
+          </a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- AUTH CARD -->
+
+<div class="auth-wrapper">
+<div class="auth-card">
+
+  <!-- LOGIN FORM -->
+  <div id="loginForm">
+    <h4 class="text-center mb-3">Login</h4>
+
+    <input type="email" id="loginEmail" class="form-control mb-1" placeholder="Email">
+    <div id="loginEmailError" class="error"></div>
+
+    <input type="password" id="loginPass" class="form-control mb-1" placeholder="Password">
+    <div id="loginPassError" class="error"></div>
+
+    <button class="btn btn-main w-100 mt-2" onclick="validateLogin()">Login</button>
+
+    <p class="text-center mt-3">
+      Don't have account? 
+      <span class="switch-link" onclick="showSignup()">Signup</span>
+    </p>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div id="signupForm" style="display:none;">
+    <h4 class="text-center mb-3">Signup</h4>
+
+    <input type="text" id="name" class="form-control mb-1" placeholder="Full Name">
+    <div id="nameError" class="error"></div>
+
+    <input type="email" id="email" class="form-control mb-1" placeholder="Email">
+    <div id="emailError" class="error"></div>
+
+    <input type="password" id="password" class="form-control mb-1" placeholder="Password">
+    <div id="passError" class="error"></div>
+
+    <button class="btn btn-main w-100 mt-2" onclick="validateSignup()">Signup</button>
+
+    <p class="text-center mt-3">
+      Already have account? 
+      <span class="switch-link" onclick="showLogin()">Login</span>
+    </p>
+  </div>
+</div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script src="js/script.js"></script>
+
+</body>
+</html>

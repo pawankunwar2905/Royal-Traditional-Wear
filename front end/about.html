@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Rajputi Poshak</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* 🔥 ONLY FIX: NO SCROLL + ABOUT ALIGN */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ABOUT WRAPPER */
+.about-wrapper{
+  height: calc(100vh - 150px);
+  display: flex;
+  align-items: center;
+}
+
+/* IMAGE STYLE */
+.about-img{
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar d-flex justify-content-between px-4">
+  <div>📞 +91 8619001330</div>
+  <div>Free Shipping on All Orders 🚚</div>
+</div>
+
+<!-- 🔥 HEADER (100% SAME - NO CHANGE) -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <a class="navbar-brand logo" href="#">
+      👑 <span class="tagline">Royal Tradition Wear</span>
+    </a>
+
+    <!-- SEARCH -->
+    <form class="d-flex search-box">
+      <input class="form-control" type="search" placeholder="Search products...">
+      <button class="btn btn-search">Search</button>
+    </form>
+
+    <!-- MOBILE BUTTON -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-center">
+
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutus.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Rajputi Poshak</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+
+        <a class="nav-link btn-contact" href="login.html">Login</a>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+<!-- ABOUT US SECTION -->
+<div class="container about-wrapper">
+
+  <div class="row align-items-center w-100">
+
+    <!-- LEFT TEXT -->
+    <div class="col-md-6">
+      <h2>About Us</h2>
+      <p>
+
+        Welcome to Rajputi Poshak, where tradition meets elegance.
+
+We are dedicated to preserving the rich cultural heritage of Rajasthan through our beautifully crafted Rajputi attire. Each outfit is designed to reflect royal grace, timeless beauty. 
+
+We work closely with skilled artisans to ensure every piece represents true Rajasthani culture while maintaining comfort and modern quality standards. Whether it’s a wedding, festival, or cultural event, our outfits are made to make you feel royal and confident.
+
+
+<h3>Why Choose Us?</h3>
+
+<ul>
+  <li>100% traditional designs</li>
+  <li>Premium quality fabric</li>
+  <li>Handcrafted detailing</li>
+  <li>Perfect for weddings & festivals</li>
+</ul>
+        </p>
+      <button class="btn btn-dark">Read More</button>
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="col-md-6 text-center">
+      <img src="images/poshak3.jpeg" class="about-img" alt="About Image" ;">
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

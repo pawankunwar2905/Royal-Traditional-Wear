@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop - Rajputi Poshak</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+  background:#fff8f0;
+  font-family:sans-serif;
+}
+
+/* CART BUTTON ONLY */
+.cart-box {
+  position:fixed;
+  top:15px;
+  right:20px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#8b0000;
+  color:white;
+  padding:6px 14px;
+  border-radius:25px;
+  cursor:pointer;
+  z-index:1000;
+  transition:0.3s;
+}
+
+.cart-box:hover {
+  background:#a30000;
+  transform:scale(1.05);
+}
+
+.cart-count {
+  background:white;
+  color:#8b0000;
+  padding:2px 7px;
+  border-radius:50%;
+  font-size:12px;
+  font-weight:bold;
+}
+
+/* PRODUCTS */
+.card img {
+  height:250px;
+  object-fit:contain;
+  background:#fff;
+  padding:10px;
+}
+
+.card {
+  border:none;
+  transition:0.3s;
+  border-radius:10px;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.desc {
+  font-size:14px;
+  color:#777;
+  min-height:40px;
+}
+
+.price {
+  font-weight:bold;
+  color:#6b0000;
+}
+
+.section-title {
+  font-size:32px;
+  font-weight:bold;
+  color:#8b0000;
+}
+
+
+
+
+.cart-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #8b0000;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  margin-left: 10px;
+}
+
+.cart-count {
+  background: white;
+  color:#6b0000;
+  padding: 2px 6px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+
+
+#cartBox.active {
+  right:0;
+}
+
+.cart-img {
+  height:70px;
+}
+</style>
+</head>
+
+<body>
+
+
+
+
+
+<!-- 🔥 HEADER (100% SAME - NO CHANGE) -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container">
+
+    <!-- LOGO -->
+    <a class="navbar-brand logo" href="#">
+      👑 <span class="tagline">Royal Tradition Wear</span>
+    </a>
+
+    
+
+    <!-- MOBILE BUTTON -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-center">
+
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Rajputi Poshak</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+
+        <a class="nav-link" href="login.html"
+   style="background:#6b0000; color:#fff !important; padding:6px 12px; border-radius:24px; text-decoration:none; display:inline-block; font-size:13px;">
+   Login
+</a>
+
+      <div class="cart-box" onclick="toggleCart()">
+  🛒 Cart <span class="cart-count" id="count">0</span>
+</div>
+
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+<!-- TITLE -->
+<div class="container mt-5 text-center">
+  <h2 class="section-title">Poshak Collection</h2>
+</div>
+
+<!-- PRODUCTS -->
+<div class="container mt-4">
+  <div class="row" id="shopProducts"></div>
+</div>
+
+<!-- CART -->
+<div id="cartBox">
+  <h4>Your Cart</h4>
+  <div id="cartItems"></div>
+</div>
+
+<script>
+const products = [
+{ img:"poshak1.jpeg", title:"Rani Pink Poshak", desc:"Elegant Rajputi poshak.", price:33800 },
+{ img:"poshak2.jpeg", title:"Yellow Poshak", desc:"Traditional design.", price:27000 },
+{ img:"poshak3.jpeg", title:"Gold Crush Poshak", desc:"Zardozi work.", price:55000 },
+{ img:"poshak4.jpeg", title:"Pista Green Poshak", desc:"Royal look.", price:5100 },
+{ img:"poshak5.jpeg", title:"Light Green Poshak", desc:"Heavy embroidery.", price:60100 },
+{ img:"poshak6.jpeg", title:"Sky Blue Poshak", desc:"Party wear.", price:100000 }
+];
+
+let cart=[];
+
+function addToCart(img){
+  cart.push(img);
+  updateCart();
+}
+
+function updateCart(){
+  document.getElementById("count").innerText = cart.length;
+
+  let html="";
+  cart.forEach(item=>{
+    html += `<img src="${item}" class="cart-img m-2">`;
+  });
+
+  document.getElementById("cartItems").innerHTML = html || "No items";
+}
+
+function toggleCart(){
+  document.getElementById("cartBox").classList.toggle("active");
+}
+
+// PRODUCTS LOAD
+let html="";
+products.forEach(p=>{
+  html+=`
+  <div class="col-md-4 mb-4">
+    <div class="card">
+      <img src="images/${p.img}">
+      <div class="card-body text-center">
+        <h6>${p.title}</h6>
+        <p class="desc">${p.desc}</p>
+        <p class="price">₹${p.price}</p>
+        <button class="btn btn-primary" onclick="addToCart('images/${p.img}')">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>`;
+});
+
+document.getElementById("shopProducts").innerHTML = html;
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

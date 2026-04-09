@@ -1,0 +1,111 @@
+/* ================= AUTH PAGE ================= */
+.auth-page{
+  min-height:100vh;
+  background:linear-gradient(135deg, #5a0f0f, #8b1e1e);
+  margin:0;
+}
+
+
+
+/* GLASS CARD */
+.auth-card{
+  width:100%;
+  max-width:400px;
+  padding:30px 25px;
+  border-radius:15px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  color:#fff;
+  animation:fadeIn 0.6s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+.auth-card h4{
+  text-align:center;
+  font-weight:600;
+  margin-bottom:15px;
+}
+
+/* INPUT */
+.form-control{
+  background:rgba(255,255,255,0.15);
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  color:#fff;
+}
+
+.form-control::placeholder{
+  color:#eee;
+}
+
+/* FOCUS */
+.form-control:focus{
+  background:rgba(255,255,255,0.2);
+  box-shadow:0 0 5px #fff;
+  color:#fff;
+}
+
+/* BUTTON */
+.btn-main{
+  background:#fff;
+  color:#6b0000;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  font-weight:600;
+  transition:0.3s;
+}
+
+.btn-main:hover{
+  background:#ffe5e5;
+  transform:scale(1.03);
+}
+
+/* SWITCH LINK */
+.switch-link{
+  color:#fff;
+  cursor:pointer;
+  font-weight:500;
+}
+
+.switch-link:hover{
+  text-decoration:underline;
+}
+
+/* ERROR */
+.error{
+  font-size:12px;
+  color:#ffd6d6;
+}
+
+/* TEXT */
+p{
+  font-size:14px;
+  text-align:center;
+}
+
+
+
+.auth-card {
+  margin-top: 20px;
+  display: block;
+}
+
+.auth-wrapper{
+  min-height: calc(100vh - 80px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+
+
